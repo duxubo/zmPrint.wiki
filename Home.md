@@ -1,4 +1,4 @@
-# 哲盟POS API文档说明
+# 哲盟POS API
 
 
 
@@ -19,8 +19,12 @@
 
 ## 1 接口URL 说明
 
+
+
 生产（Live） URL： http://121.37.214.18:8001/pos-web/
+
 账号(appKey)：物流公司提供
+
 秘钥(appSecret)：物流公司提供
 
 
@@ -30,29 +34,40 @@
 ### 2.1. 获取token 
 
 > 2.1.1.调用服务接口 （{URL}/auth/access/token），传入分配好的appKey和appSecret,验证通过后返回access token
+>
 > 2.1.2. 调用其他接口时需要带有此token
 
 ### 2.2. 计算签名
 
 > 2.2.1. 拼接所有参数（表单参数和http header原始值） ，将所有参数自然排序，然后做拼接（参数无值的无需拼接）。如： a=1&b=2&c=3&d=4
+>
 > 2.2.2. 将已经拼接好的参数字符串Base64. 如：Base64(str)
+>
 > 2.2.3. 将Base64后的字符串+appSecret做MD5。 如：MD5（Base64(str)+appSecret）
+>
 > 2.2.4. 将MD5后的字符串转换成大写
 
 ### 2.3. token解析
 
 > 2.3.1. http header 中存在三个参数 token，sign，version；token 并非真正的token，只是在原始token基础之上做了层伪装。
+>
 > 2.3.2.  token组成： 
 > {"timestamp":1584953245407,"nonce":"slnkda","token":"b535e97f-2293-4b8c-8bdd-b2e9fa96aa77"}
+>
 > 2.3.3. 将组装token进行Base64. 如：Base64(token)
+>
 > 2.3.4. 将 "a"->"-","c"->"#","x"->"^","M"->"$"字符替换
 
 ### 2.4. http header 组成 
 
+> 
+>
 > http header 组成  (获取token以外的接口需要添加以下头信息)
 >
 > 2.4.1. token 伪装后的值
+>
 > 2.4.2. sign 签名
+>
 > 2.4.3. version 客户端版本
 
 ### 2.5   所有接口请求方式为表单提交
@@ -61,6 +76,7 @@
 
 ## 3获取Token接口说明
 > 请求地址： {URL}/auth/access/token/
+>
 > 请求方式：POST
 
 ### 请求参数
@@ -101,7 +117,10 @@
 ### 请求地址
 
 > 请求地址：{URL}/print/
+>
 > 请求方式：POST
+>
+> 
 
 ### 请求参数
 
@@ -216,19 +235,36 @@
 ###  注意事项:
 
 > 	针对返回栏位对外接口只能使用上述描述的非内部使用栏位,其他栏位不建议使用
+>
 > 	针对收件地址1 收件地址2  收件地址3 
+>
 > 	如果代理支持3个栏位,就原样传参
+>
 > 	如果代理只支持收件地址1 那么就会拼接三个栏位传给代理
+>
 > 	如果代理支持收件地址1 收件地址2 那么就会把收件地址3拼接给收件地址2
+>
 > 	针对寄件地址1 寄件地址2  寄件地址3 
+>
 > 	如果代理支持3个栏位,就原样传参
+>
 > 	如果代理只支持寄件地址1 那么就会拼接三个栏位传给代理
+>
 > 	如果代理支持寄件地址1 寄件地址2 那么就会把寄件地址3拼接给寄件地址2
-> 	重量单位默认KG   
+>
+> 	重量单位默认KG  
+>
+>
 > 	哲盟只会默认保留标准参数栏位,如果不能满是业务需求,调用方和物流公司沟通开放非标准栏位
-> 	哲盟代理打单平台提供统一接口,访问不同代理,如果需要对应代理接口参数 栏位  长度  必填信息以及物流公司配置的各种下拉选项参数,需要单独获取接口文档
+>
+> 	哲盟代理打单平台提供统一接口,访问不同代理,如果需要对应代理接口参数 栏位  长度  必填信息
+>
+> 以及物流公司配置的各种下拉选项参数,需要单独获取接口文档
+>
 > 	针对空字符串数据，要求置空（null /nil）或不传该栏位，否则不会默认赋值（不要传空字符串“”）
+>
 > 	返回参数warnings警告信息 如果有返回则要求提示出来，如偏远。。。
+>
 > 	最终解释权归哲盟所有
 
 
@@ -240,7 +276,10 @@
 ### 请求地址
 
 > 请求地址：{URL}/result/messageReference
+>
 > 请求方式：POST  
+>
+> 
 
 ### 请求参数
 
@@ -341,6 +380,7 @@
 ### 请求地址
 
 > 请求地址：{URL}/ getOptions
+>
 > 请求方式：POST  
 
 ### 请求参数
@@ -373,31 +413,54 @@
 联邦服务与包装方式对应关系
 
 > FEDEX INTERNATIONAL FIRST
+>
 >    YOUR_PACKAGING
+>
 >    FEDEX ENVELOPE
+>
 >    FEDEX PAK
+>
 >    FEDEX BOX
+>
 >    FEDEX TUBE
 >
+> 
+>
 > FEDEX INTERNATIONAL PRIORITY
+>
 >    YOUR_PACKAGING
+>
 >    FEDEX ENVELOPE
+>
 >    FEDEX PAK
+>
 >    FEDEX BOX
+>
 >    FEDEX TUBE
+>
 >    FEDEX 10KG BOX
+>
 >    FEDEX 25KG BOX
 >
 > FEDEX INTERNATIONAL ECONOMY
+>
 >    YOUR_PACKAGING
+>
 >    FEDEX ENVELOPE
+>
 >    FEDEX PAK
+>
 >    FEDEX BOX
+>
 >    FEDEX TUBE
 >
 > FEDEX INTERNATIONAL PRIORITY FREIGHT
+>
 > FEDEX INTERNATIONAL ECONOMY FREIGHT
+>
 >    YOUR_PACKAGING
+>
+> 
 
 
 ​	
