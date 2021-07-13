@@ -182,6 +182,11 @@
 | length          | String      |      |      | 长（数值型字符串）                                           |
 | width           | String      |      |      | 宽（数值型字符串）                                           |
 | height          | String      |      |      | 高（数值型字符串）                                           |
+| taxNoList[]             |  | array     |     |                                             |
+|  owner              | string     | |    | 寄件sd/收件re                                                |
+|  no                | string     | |   | 税号                                                         |
+|  type              | string     | |   | 税号类型EOR/VAT/SDT/IOSS ....                                |
+| issuerCountryCode  | string     | |   | 发行国家简码                                                 |
 
 ### 响应参数
 
