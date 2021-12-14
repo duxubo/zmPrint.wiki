@@ -172,7 +172,7 @@
 | remark          | String      |      |      | 备注                                                         |
 | randAppendJobno | Integer     |      |      | 调用代理接口前随机运单号(是具体代理接口而定) 1 随机      不要使用 |
 | invoice[]       |             |      |      |                                                              |
-| eDescrNamee     | String      |      | 必填 | 英文品名                                                     |
+| eDescrNamee     | String      |      | 有invoice数据时必填 | 英文品名                                                     |
 | descrName       | String      |      |      | 中文品名                                                     |
 | origin          | String      |      |      | 原产地                                                       |
 | hsCode          | String      |      |      | 海关编码                                                     |
@@ -190,8 +190,8 @@
 | width           | String      |      |      | 宽（数值型字符串）                                           |
 | height          | String      |      |      | 高（数值型字符串）                                           |
 | taxNoList[]             |  | array     |     |                                             |
-|  owner              | string     | 必填|    | 寄件sd/收件re                                                |
-|  no                | string     |必填 |   | 税号                                                         |
+|  owner              | string     | 有税号数据时必填|    | 寄件sd/收件re                                                |
+|  no                | string     |有税号数据时必填 |   | 税号                                                         |
 |  type              | string     | |   | 税号类型EOR/VAT/SDT/IOSS ....                                |
 | issuerCountryCode  | string     | |   | 发行国家简码                                                 |
 
