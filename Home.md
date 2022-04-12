@@ -149,7 +149,6 @@
 | reCity          | String      |      |      | 收件城市                                                     |
 | reConsinee      | String      |      |      | 收件人                                                       |
 | reTel           | String      |      |      | 收件电话                                                     |
-| reCctaxNo       | String      |      |      | 收件税号                                                     |
 | sdCompany       | String      |      |      | 寄件公司                                                     |
 | sdCountryCode   | String      |      |      | 寄件国家简码                                                 |
 | sdCountry       | String      |      |      | 寄件国家名称                                                 |
@@ -190,6 +189,7 @@
 | length          | String      |      |      | 长（数值型字符串）                                           |
 | width           | String      |      |      | 宽（数值型字符串）                                           |
 | height          | String      |      |      | 高（数值型字符串）                                           |
+| reCctaxNo       | String      |      |      | 收件税号  [税号传参要求taxNoList节点 reCCtaxNo后续会废弃]                                                   |
 | taxNoList[]             |  | array     |     |                                             |
 |  owner              | string     | 有税号数据时必填|    | 寄件sd/收件re                                                |
 |  no                | string     |有税号数据时必填 |   | 税号                                                         |
